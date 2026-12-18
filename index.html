@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>TikTok login</title>
+<body style="font:16px system-ui;background:#0f141d;color:#f2f5fa;max-width:520px;margin:80px auto;padding:0 20px">
+<p id="m">Returning to your dashboard…</p>
+<script>
+// Forwards TikTok's reply (code, state, error) to the dashboard on this same computer. The destination is fixed.
+var q = location.search || "";
+if (q.indexOf("code=") < 0 && q.indexOf("error=") < 0) {
+  document.getElementById("m").textContent = "Nothing to forward. Start the login from the dashboard.";
+} else {
+  location.replace("http://localhost:3100/auth/tiktok/callback" + q);
+}
+</script>
